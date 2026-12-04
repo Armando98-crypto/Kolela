@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kolela | Informática, faturação eletrónica, saneamento e gráfica</title>
+  <title>Kolela | Informática, faturação, saneamento e gráfica</title>
   <meta name="description" content="Kolela Comércio &amp; Prestação de Serviços, Lda. Software de faturação eletrónica Negomil, assistência técnica, saneamento básico e serviços gráficos em Luanda, Benguela e Lubango.">
   <meta name="theme-color" content="#07155E">
-  <meta name="robots" content="index,follow">
   <!-- URL de produção actual. Substituir por https://kolela.ao/ quando o domínio definitivo estiver ligado. -->
   <link rel="canonical" href="https://kolela.netlify.app/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -16,7 +15,7 @@
   <meta property="og:locale" content="pt_AO">
   <meta property="og:site_name" content="Kolela">
   <meta property="og:url" content="https://kolela.netlify.app/">
-  <meta property="og:title" content="Kolela | Informática, faturação eletrónica, saneamento e gráfica">
+  <meta property="og:title" content="Kolela | Informática, faturação, saneamento e gráfica">
   <meta property="og:description" content="Software de faturação eletrónica, assistência técnica, saneamento básico e serviços gráficos. Atendimento em Luanda, Benguela e Lubango.">
   <meta property="og:image" content="https://kolela.netlify.app/images/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -24,14 +23,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Kolela: tecnologia, faturação eletrónica, saneamento e gráfica em Luanda, Benguela e Lubango">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kolela | Informática, faturação eletrónica, saneamento e gráfica">
+  <meta name="twitter:title" content="Kolela | Informática, faturação, saneamento e gráfica">
   <meta name="twitter:description" content="Software Negomil, assistência técnica, saneamento básico e gráfica. Luanda, Benguela e Lubango.">
   <meta name="twitter:image" content="https://kolela.netlify.app/images/og-image.png">
   <meta name="twitter:image:alt" content="Kolela: tecnologia, faturação eletrónica, saneamento e gráfica">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-900-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.min.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,6 +39,8 @@
     "description": "Software de faturação eletrónica, assistência técnica, saneamento básico e serviços gráficos.",
     "url": "https://kolela.netlify.app/",
     "telephone": ["+244943354835", "+244957148351"],
+    "email": "geralkolela@hotmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lubango", "addressRegion": "Huíla", "addressCountry": "AO" },
     "slogan": "Confiança e responsabilidade",
     "image": "https://kolela.netlify.app/images/og-image.png",
     "logo": "https://kolela.netlify.app/images/logo.png?v=4",
@@ -83,9 +83,16 @@
         <span></span>
       </button>
       <nav id="menu" aria-label="Principal">
-        <a href="#areas">Serviços</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-servicos">Serviços</button>
+          <div class="nav-dropdown-menu" id="menu-servicos">
+            <a href="informatica.html">Informática</a>
+            <a href="saneamento.html">Saneamento básico</a>
+            <a href="grafica.html">Serviços gráficos</a>
+          </div>
+        </div>
         <a href="#empresa">A Empresa</a>
-        <a href="#software">Negomil</a>
+        <a href="negomil.html">Negomil</a>
         <a href="#contacto">Contactos</a>
         <a class="btn nav-cta" href="#contacto">Pedir orçamento</a>
       </nav>
@@ -106,49 +113,35 @@
           <h1 id="titulo-hero">Tecnologia para negócios que querem <em id="rot">crescer.</em></h1>
           <p>Software de faturação eletrónica, assistência informática, saneamento básico e serviços gráficos numa só empresa. Atendimento em Luanda, Benguela e Lubango.</p>
           <div class="acoes">
-            <a class="btn" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Kolela." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-            <a class="btn alt" href="#software">Conhecer o Negomil</a>
+            <a class="btn" href="#contacto">Pedir orçamento</a>
+            <a class="btn alt" href="negomil.html">Conhecer o Negomil</a>
           </div>
           <ul class="hero-proof">
             <li>Faturação certificada AGT · FE/9/AGT/2025</li>
             <li>Luanda · Benguela · Lubango</li>
-            <li>Canal direto por WhatsApp</li>
           </ul>
         </div>
         <div class="hero-visual">
           <div class="visual-frame">
-            <img class="hero-photo" src="images/informatica-3.jpg" alt="Profissional a prestar assistência informática num estabelecimento comercial" fetchpriority="high">
+            <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotografias de trabalhos e do software Negomil">
+              <figure class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                <img class="hero-photo" src="images/informatica-1-960.webp" srcset="images/informatica-1-640.webp 640w, images/informatica-1-960.webp 960w" sizes="(max-width: 960px) 92vw, 560px" width="960" height="1280" alt="Profissionais a trabalhar num computador num estabelecimento comercial" fetchpriority="high">
+              </figure>
+              <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true">
+                <img class="hero-photo" src="images/informatica-2-960.webp" srcset="images/informatica-2-640.webp 640w, images/informatica-2-960.webp 960w" sizes="(max-width: 960px) 92vw, 560px" width="960" height="1280" alt="Ecrã com o software Negomil aberto no cadastro de produtos" loading="lazy" decoding="async">
+              </figure>
+              <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true">
+                <img class="hero-photo" src="images/informatica-3-960.webp" srcset="images/informatica-3-640.webp 640w, images/informatica-3-960.webp 960w" sizes="(max-width: 960px) 92vw, 560px" width="960" height="1179" alt="Profissional a prestar assistência informática num estabelecimento comercial" loading="lazy" decoding="async">
+              </figure>
+            </div>
             <span class="visual-shade" aria-hidden="true"></span>
-            <div class="float-card fc-a">
-              <span>Software</span>
-              <strong>Negomil 7.1</strong>
-            </div>
-            <div class="float-card fc-b">
-              <span>Presença</span>
-              <strong>Luanda · Benguela · Lubango</strong>
-            </div>
-            <div class="float-card fc-c">
-              <span>Canal direto</span>
-              <strong>WhatsApp</strong>
+            <div class="hero-carousel-ui">
+              <button class="hc-btn hc-prev" type="button" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <div class="hc-dots" role="group" aria-label="Escolher imagem"><button type="button" class="is-active" aria-label="Imagem 1" aria-current="true"></button><button type="button" aria-label="Imagem 2"></button><button type="button" aria-label="Imagem 3"></button></div>
+              <button class="hc-btn hc-toggle" type="button" aria-label="Pausar rotação automática" data-state="playing"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+              <button class="hc-btn hc-next" type="button" aria-label="Imagem seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust" id="conteudo" aria-label="Presença da Kolela">
-      <div class="wrap trust-grid">
-        <div class="trust-card">
-          <strong><b data-n="3">3</b> áreas</strong>
-          <span>TI, saneamento e gráfica</span>
-        </div>
-        <div class="trust-card">
-          <strong><b data-n="3">3</b> localidades</strong>
-          <span>Luanda, Benguela e Lubango</span>
-        </div>
-        <div class="trust-card">
-          <strong>1 contacto</strong>
-          <span>Atendimento direto por WhatsApp</span>
         </div>
       </div>
     </section>
@@ -176,7 +169,7 @@
               <li>Assistência técnica</li>
               <li>Recargas eletrónicas</li>
             </ul>
-            <a class="text-link" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20preciso%20de%20apoio%20em%20inform%C3%A1tica." target="_blank" rel="noopener noreferrer">Pedir apoio</a>
+            <a class="text-link" href="informatica.html">Ver informática</a>
             <div class="featured-art" aria-hidden="true">
               <div class="fa-top"><span></span><span></span><b>Faturação e assistência</b></div>
               <div class="fa-rows">
@@ -200,7 +193,7 @@
               <li>Jardinagem</li>
             </ul>
             <div class="mini-art art-saneamento" aria-hidden="true"><span></span><span></span><span></span></div>
-            <a class="text-link" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20preciso%20de%20um%20or%C3%A7amento%20de%20saneamento." target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+            <a class="text-link" href="saneamento.html">Ver saneamento</a>
           </article>
           <article class="card service-card a3">
             <div class="card-top">
@@ -218,7 +211,7 @@
               <li>Design de marca</li>
             </ul>
             <div class="mini-art art-grafica" aria-hidden="true"><span></span><span></span><span></span></div>
-            <a class="text-link" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20de%20gr%C3%A1fica." target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+            <a class="text-link" href="grafica.html">Ver gráfica</a>
           </article>
         </div>
       </div>
@@ -322,27 +315,15 @@
         <div class="video-panel">
           <article class="video-card">
             <h3>Apresentação institucional</h3>
-            <div class="video-frame">
-              <iframe
-                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1876330043519806%2F&amp;show_text=0&amp;width=267"
-                title="Vídeo institucional da Kolela no Facebook"
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="video-frame" data-fb="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1876330043519806%2F&amp;show_text=0&amp;width=267" data-title="Vídeo institucional da Kolela no Facebook">
+              <button class="video-play" type="button" aria-label="Reproduzir: Vídeo institucional da Kolela no Facebook"><span>Reproduzir vídeo</span></button>
             </div>
             <a class="video-link" href="https://web.facebook.com/reel/1876330043519806/" target="_blank" rel="noopener noreferrer">Abrir no Facebook</a>
           </article>
           <article class="video-card">
             <h3>Vídeo da Kolela</h3>
-            <div class="video-frame">
-              <iframe
-                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F970045469290220%2F&amp;show_text=0&amp;width=267"
-                title="Vídeo da Kolela no Facebook"
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="video-frame" data-fb="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F970045469290220%2F&amp;show_text=0&amp;width=267" data-title="Vídeo da Kolela no Facebook">
+              <button class="video-play" type="button" aria-label="Reproduzir: Vídeo da Kolela no Facebook"><span>Reproduzir vídeo</span></button>
             </div>
             <a class="video-link" href="https://web.facebook.com/reel/970045469290220/" target="_blank" rel="noopener noreferrer">Abrir no Facebook</a>
           </article>
@@ -363,7 +344,7 @@
           </ul>
           <div class="product-cta">
             <span class="preco"><small>Por apenas</small>60 mil Kz</span>
-            <a class="btn" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Negomil." target="_blank" rel="noopener noreferrer">Pedir demonstração</a>
+            <a class="btn" href="negomil.html">Ver o Negomil</a>
           </div>
         </div>
         <div class="product-stage">
@@ -381,7 +362,6 @@
                   <div class="app-main">
                     <div class="app-bar">
                       <strong>Negomil 7.1</strong>
-                      <em>Painel ilustrativo</em>
                     </div>
                     <div class="app-kpis">
                       <div><span>Vendas</span><i class="bar-ui"></i></div>
@@ -415,7 +395,6 @@
           </div>
           <div class="stage-chip sc-a">Computador · tablet · telemóvel</div>
           <div class="stage-chip sc-b">Certificado AGT FE/9/AGT/2025</div>
-          <p class="stage-note">Composição visual ilustrativa — não representa dados reais</p>
         </div>
       </div>
     </section>
@@ -481,7 +460,6 @@
           </div>
           <div class="acoes">
             <a class="btn ghost" href="#contacto">Pedir orçamento</a>
-            <a class="btn alt" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Kolela." target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
       </div>
@@ -495,7 +473,7 @@
           <p class="intro">Preencha os campos e o pedido abre no WhatsApp, pronto a enviar. Não enviamos mensagens automaticamente a partir deste site.</p>
           <form id="f" novalidate>
             <label for="nome">Nome
-              <input id="nome" name="nome" type="text" required autocomplete="name" placeholder="O seu nome" maxlength="80" minlength="2" aria-describedby="form-status form-help">
+              <input id="nome" name="nome" type="text" required autocomplete="name" placeholder="O seu nome" maxlength="80" minlength="2" aria-describedby="form-status">
             </label>
             <label for="servico">Serviço
               <select id="servico" name="servico">
@@ -507,11 +485,10 @@
               </select>
             </label>
             <label for="msg">Mensagem
-              <textarea id="msg" name="msg" rows="4" required placeholder="Descreva o que precisa" maxlength="500" minlength="8" aria-describedby="form-status form-help"></textarea>
+              <textarea id="msg" name="msg" rows="4" required placeholder="Descreva o que precisa" maxlength="500" minlength="8" aria-describedby="form-status"></textarea>
             </label>
             <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
             <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-            <p class="form-note" id="form-help">O botão abre uma conversa no WhatsApp com o texto já preenchido. Precisa de confirmar o envio na aplicação. Não existe envio por e-mail neste site.</p>
           </form>
         </div>
         <aside class="cartao">
@@ -520,8 +497,10 @@
             <a href="tel:+244943354835">+244 943 354 835</a><br>
             <a href="tel:+244957148351">+244 957 148 351</a>
           </p>
+          <p>E-mail<br>
+            <a href="mailto:geralkolela@hotmail.com">geralkolela@hotmail.com</a>
+          </p>
           <p>Atendemos em<br><strong>Luanda, Benguela e Lubango</strong></p>
-          <a class="btn ghost" href="https://wa.me/244957148351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Kolela." target="_blank" rel="noopener noreferrer">WhatsApp direto</a>
         </aside>
       </div>
     </section>
@@ -537,9 +516,10 @@
 
       <nav class="footer-nav" aria-label="Rodapé">
         <h2 class="footer-title">Navegação</h2>
-        <a href="#areas">Serviços</a>
-        <a href="#empresa">A Empresa</a>
-        <a href="#software">Negomil</a>
+        <a href="informatica.html">Informática</a>
+        <a href="saneamento.html">Saneamento</a>
+        <a href="grafica.html">Gráfica</a>
+        <a href="negomil.html">Negomil</a>
         <a href="#contacto">Contactos</a>
       </nav>
 
@@ -553,6 +533,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.2 1.4a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
           <span><small>Telefone</small>943 354 835</span>
         </a>
+        <a class="footer-contact-item" href="mailto:geralkolela@hotmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span><small>E-mail</small>geralkolela@hotmail.com</span>
+        </a>
         <p class="footer-contact-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           <span><small>Localidades</small>Luanda · Benguela · Lubango</span>
@@ -561,7 +545,7 @@
     </div>
 
     <div class="wrap footer-bottom">
-      <p>© Kolela · Todos os direitos reservados</p>
+      <p>© 2026 Kolela · Todos os direitos reservados</p>
       <p>Luanda · Benguela · Lubango</p>
     </div>
   </footer>
@@ -575,6 +559,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="js/script.js" defer></script>
+  <script src="js/script.min.js" defer></script>
 </body>
 </html>
