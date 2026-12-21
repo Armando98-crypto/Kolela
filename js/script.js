@@ -13,6 +13,66 @@
   var navLinks = nav ? nav.querySelectorAll('a[href^="#"]:not(.btn)') : [];
   var sections = ["areas", "empresa", "software", "porque-kolela", "processo", "contacto"];
 
+  // Natal: banner + neve leve
+  var xmasBanner = document.getElementById("xmas-banner");
+  var xmasClose = document.getElementById("xmas-banner-close");
+  var xmasSnow = document.getElementById("xmas-snow");
+  var XMAS_KEY = "kolela-xmas-banner-2026";
+
+  function setXmasOffset() {
+    var h = xmasBanner && xmasBanner.style.display !== "none" ? xmasBanner.offsetHeight : 0;
+    doc.style.setProperty("--xmas-banner-h", h + "px");
+    doc.classList.toggle("xmas-on", h > 0);
+    document.body.classList.toggle("xmas-space", h > 0);
+  }
+
+  function hideXmasBanner(persist) {
+    if (!xmasBanner) return;
+    xmasBanner.style.display = "none";
+    setXmasOffset();
+    if (persist) {
+      try { localStorage.setItem(XMAS_KEY, "1"); } catch (e) {}
+    }
+  }
+
+  if (xmasBanner) {
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(XMAS_KEY) === "1"; } catch (e) {}
+    if (dismissed) {
+      hideXmasBanner(false);
+    } else if (xmasClose) {
+      xmasClose.addEventListener("click", function () { hideXmasBanner(true); });
+    }
+    setXmasOffset();
+    window.addEventListener("resize", setXmasOffset);
+  }
+
+  function makeSnow() {
+    if (!xmasSnow || reduced) return;
+    var count = window.innerWidth < 640 ? 18 : 30;
+    var frag = document.createDocumentFragment();
+    for (var n = 0; n < count; n += 1) {
+      var flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = n % 3 === 0 ? "\u2744" : "\u2022";
+      var size = 8 + Math.random() * 14;
+      var left = Math.random() * 100;
+      var dur = 10 + Math.random() * 14;
+      var delay = Math.random() * 12;
+      var drift = (Math.random() * 60 - 30).toFixed(0) + "px";
+      var opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      flake.style.left = left + "%";
+      flake.style.fontSize = size.toFixed(1) + "px";
+      flake.style.animationDuration = dur.toFixed(2) + "s";
+      flake.style.animationDelay = (-delay).toFixed(2) + "s";
+      flake.style.setProperty("--drift", drift);
+      flake.style.opacity = opacity;
+      frag.appendChild(flake);
+    }
+    xmasSnow.appendChild(frag);
+  }
+  makeSnow();
+
   function onScroll() {
     if (header) header.classList.toggle("min", window.scrollY > 24);
     if (toTop) toTop.classList.toggle("on", window.scrollY > 600);

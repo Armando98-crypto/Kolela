@@ -74,6 +74,19 @@
 
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
+  <div class="xmas-banner" id="xmas-banner" role="status" aria-label="Mensagem de Natal">
+    <div class="wrap xmas-banner-inner">
+      <p class="xmas-banner-text">
+        <span class="xmas-banner-icon" aria-hidden="true">🎄</span>
+        <strong>Feliz Natal!</strong>
+        <span>A Kolela deseja a si e à sua empresa boas festas e um próspero Ano Novo.</span>
+      </p>
+      <button class="xmas-banner-close" id="xmas-banner-close" type="button" aria-label="Fechar mensagem de Natal" aria-controls="xmas-banner">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="nav-pill">
       <a class="brand" href="#inicio" aria-label="Kolela, início">
@@ -107,8 +120,16 @@
         <span class="orb orb-b"></span>
         <span class="grid-fade"></span>
       </div>
+      <div class="xmas-lights" aria-hidden="true">
+        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span><span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span>
+      </div>
+      <div class="xmas-snow" id="xmas-snow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <p class="xmas-badge" aria-label="Mensagem festiva de Natal">
+            <span class="xmas-badge-icon" aria-hidden="true">🎅</span>
+            <span>Boas festas &bull; Feliz Natal</span>
+          </p>
           <p class="eyebrow">Confiança &amp; responsabilidade</p>
           <h1 id="titulo-hero">Tecnologia para negócios que querem <em id="rot">crescer.</em></h1>
           <p>Software de faturação eletrónica, assistência informática, saneamento básico e serviços gráficos numa só empresa. Atendimento em Luanda, Benguela e Lubango.</p>
