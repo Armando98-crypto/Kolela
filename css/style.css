@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --blue-primary: #1A4DB3;
   --blue-live: #0B3BE0;
   --blue-dark: #07155E;
@@ -367,7 +367,7 @@ html.menu-open body::before {
 }
 
 .text-link::after {
-  content: "→";
+  content: "ÔåÆ";
   transition: transform 0.2s var(--ease);
 }
 
@@ -510,7 +510,7 @@ html.menu-open body::before {
 }
 
 .hero-proof li:not(:last-child)::after {
-  content: "·";
+  content: "┬À";
   margin: 0 10px;
   color: var(--cyan);
 }
@@ -952,7 +952,7 @@ h3 {
   opacity: 0.85;
 }
 
-/* Essência institucional */
+/* Ess├¬ncia institucional */
 .essence {
   position: relative;
   overflow: hidden;
@@ -2254,217 +2254,6 @@ a.footer-contact-item:hover {
   transition: width 0.12s linear;
 }
 
-/* Natal */
-.xmas-banner {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 70;
-  background: linear-gradient(90deg, #8f1020 0%, #c71f37 28%, #d62839 50%, #c71f37 72%, #8f1020 100%);
-  color: #fff;
-  border-bottom: 1px solid rgba(255, 214, 10, 0.35);
-  box-shadow: 0 8px 24px rgba(60, 8, 16, 0.22);
-}
-body.xmas-space { padding-top: var(--xmas-banner-h, 0px); }
-.xmas-banner-inner {
-  min-height: 52px;
-  padding-block: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.xmas-banner-text {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-.xmas-banner-text strong {
-  color: #ffe27a;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-.xmas-banner-icon {
-  font-size: 1.2rem;
-  line-height: 1;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
-}
-.xmas-banner-close {
-  flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.xmas-banner-close:hover {
-  background: rgba(255,255,255,0.18);
-  transform: scale(1.04);
-}
-html.xmas-on .site-header { top: var(--xmas-banner-h, 0px); }
-html.xmas-on .scroll-progress { top: var(--xmas-banner-h, 0px); }
-html.xmas-on { scroll-padding-top: calc(var(--header-offset) + var(--xmas-banner-h, 0px)); }
-html.xmas-on [id] { scroll-margin-top: calc(var(--header-offset) + var(--xmas-banner-h, 0px)); }
-
-.xmas-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  margin: 0 0 10px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
-  border: 1px solid rgba(255, 214, 10, 0.45);
-  color: #fff6cc;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.xmas-badge-icon {
-  font-size: 1.1rem;
-  line-height: 1;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
-}
-
-.xmas-lights {
-  position: absolute;
-  top: 100px;
-  left: 0;
-  right: 0;
-  height: 36px;
-  z-index: 4;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  padding: 0 2vw;
-  pointer-events: none;
-}
-.xmas-lights::before {
-  content: "";
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  top: 4px;
-  height: 18px;
-  border-bottom: 2px solid rgba(255,255,255,0.22);
-  border-radius: 0 0 100% 100%;
-}
-.xmas-lights span {
-  position: relative;
-  width: 12px;
-  height: 18px;
-  margin-top: 10px;
-  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-  background: var(--bulb, #ff4d6d);
-  box-shadow: 0 0 10px var(--bulb, #ff4d6d), 0 0 22px color-mix(in srgb, var(--bulb, #ff4d6d) 70%, transparent);
-  animation: xmas-twinkle 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.17s);
-  transform-origin: top center;
-}
-.xmas-lights span::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 2px;
-  width: 8px;
-  height: 5px;
-  border-radius: 2px 2px 0 0;
-  background: #3a4a63;
-}
-.xmas-lights span:nth-child(4n+1) { --bulb: #ff4d6d; }
-.xmas-lights span:nth-child(4n+2) { --bulb: #ffd60a; }
-.xmas-lights span:nth-child(4n+3) { --bulb: #5ef2a8; }
-.xmas-lights span:nth-child(4n+4) { --bulb: #6fd3ff; }
-.xmas-lights span:nth-child(3n) { margin-top: 16px; }
-.xmas-lights span:nth-child(5n) { margin-top: 6px; }
-
-@keyframes xmas-twinkle {
-  0%, 100% { opacity: 1; filter: brightness(1); transform: scale(1); }
-  50% { opacity: 0.45; filter: brightness(0.7); transform: scale(0.92); }
-}
-
-.xmas-snow {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-  contain: layout paint;
-}
-.hero > .wrap,
-.hero .hero-grid {
-  position: relative;
-  z-index: 3;
-}
-.snowflake {
-  position: absolute;
-  top: -10%;
-  color: #fff;
-  opacity: 0.75;
-  text-shadow: 0 0 6px rgba(255,255,255,0.35);
-  animation: snow-fall linear infinite;
-  will-change: transform;
-  user-select: none;
-}
-@keyframes snow-fall {
-  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
-  100% { transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg); }
-}
-
-/* Festive touch on CTA/footer */
-.cta-box {
-  position: relative;
-  isolation: isolate;
-}
-.cta-box::after {
-  content: "🎄";
-  position: absolute;
-  right: 24px;
-  top: -22px;
-  font-size: 44px;
-  line-height: 1;
-  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
-  transform: rotate(8deg);
-  pointer-events: none;
-}
-.footer-slogan::after {
-  content: "  •  Boas Festas";
-  color: #f3c969;
-  font-weight: 700;
-}
-
-@media (max-width: 960px) {
-  .xmas-lights { top: 86px; height: 28px; }
-  .xmas-lights span { width: 10px; height: 15px; }
-}
-@media (max-width: 640px) {
-  .xmas-banner-inner { align-items: flex-start; }
-  .xmas-banner-text { font-size: 0.84rem; gap: 8px; }
-  .xmas-banner-icon { font-size: 1.05rem; }
-  .xmas-badge { font-size: 0.72rem; padding: 8px 12px; gap: 8px; }
-  .xmas-lights { top: 76px; }
-  .xmas-lights span:nth-child(n+15) { display: none; }
-  .cta-box::after { font-size: 34px; right: 16px; top: -18px; }
-}
-@media (max-width: 390px) {
-  .xmas-lights span:nth-child(n+11) { display: none; }
-  .xmas-banner-text span:last-child { flex-basis: 100%; padding-left: 28px; }
-}
-
 /* Toques finais */
 .btn::after {
   content: "";
@@ -3055,9 +2844,6 @@ textarea:focus {
   .section-head h2::after {
     width: 56px;
   }
-
-  .xmas-snow { display: none; }
-  .xmas-lights span { animation: none !important; opacity: 0.9; }
 }
 
 @media (forced-colors: active) {

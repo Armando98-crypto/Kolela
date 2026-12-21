@@ -1,0 +1,112 @@
+/* Kolela — efeitos de Natal (camada independente e discreta) */
+
+:root {
+  --xmas-gold: #e9c874;
+  --xmas-red: #b32335;
+  --xmas-green: #1f7a5c;
+}
+
+/* Neve cai sobre o conteúdo, mas nunca bloqueia cliques */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Saudação festiva integrada no cabeçalho de cada página */
+.xmas-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0 0 10px;
+  position: relative;
+  color: var(--xmas-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.xmas-greeting::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--xmas-gold), transparent);
+  transform-origin: left center;
+  animation: xmas-line 3.6s ease-in-out infinite;
+}
+
+.xmas-greeting svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  overflow: visible;
+  animation: xmas-star 4.5s ease-in-out infinite;
+}
+
+.xmas-greeting span {
+  color: inherit;
+  text-wrap: nowrap;
+}
+
+/* Aumenta a especificidade para não ser sobrescrito por .hero p / .page-hero p */
+.hero .hero-copy p.xmas-greeting,
+.page-hero .page-hero-copy p.xmas-greeting {
+  color: var(--xmas-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+/* Nota discreta no rodapé */
+.xmas-footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--xmas-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.xmas-footer-note svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+@keyframes xmas-star {
+  0%, 100% { opacity: 0.72; transform: rotate(0deg) scale(0.92); }
+  50% { opacity: 1; transform: rotate(90deg) scale(1.08); }
+}
+
+@keyframes xmas-line {
+  0%, 100% { transform: scaleX(0.7); opacity: 0.7; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .xmas-greeting {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+  .xmas-snow { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  .xmas-greeting svg,
+  .xmas-greeting::after { animation: none !important; }
+}
