@@ -1,0 +1,87 @@
+/* Navegação institucional e menu suspenso de Serviços */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+#menu .nav-dropdown-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 0;border:0;background:transparent;color:rgba(238,245,255,.84);font:inherit;font-weight:500;cursor:pointer}
+#menu .nav-dropdown-toggle::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 12px);left:-18px;z-index:150;display:flex;flex-direction:column;gap:3px;min-width:220px;padding:9px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(5,20,46,.98);box-shadow:0 18px 44px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.nav-dropdown-menu::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px}
+.nav-dropdown-menu a{display:flex;align-items:center;min-height:40px;padding:9px 12px;border-radius:6px;color:#f2f7ff!important;font-size:.82rem;text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.nav-dropdown-menu a::after{display:none!important}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible,.nav-dropdown-menu a.is-active{background:rgba(25,177,231,.13);color:#5bd2f5!important;outline:none}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown.is-open .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown:hover .nav-dropdown-toggle::after,.nav-dropdown:focus-within .nav-dropdown-toggle::after,.nav-dropdown.is-open .nav-dropdown-toggle::after{transform:rotate(225deg) translate(-2px,-2px)}
+#menu .nav-dropdown-toggle:hover,#menu .nav-dropdown-toggle:focus-visible{color:#fff;outline:none}
+.header-cta,.btn.nav-cta{letter-spacing:.01em;font-weight:650}
+@media(max-width:960px){
+ .nav-dropdown{display:block;width:100%}
+ #menu .nav-dropdown-toggle{width:100%;justify-content:space-between;min-height:44px;padding:10px 12px;color:#fff;text-align:left}
+ .nav-dropdown-menu{position:static;display:none;min-width:0;margin:2px 0 7px 10px;padding:5px;border:0;border-left:2px solid rgba(30,185,235,.65);border-radius:0;background:rgba(255,255,255,.045);box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+ .nav-dropdown.is-open .nav-dropdown-menu{display:flex}
+ .nav-dropdown-menu::before{display:none}
+ .nav-dropdown-menu a{min-height:40px;padding:9px 12px;color:#fff!important}
+ .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{opacity:1;visibility:visible;transform:none}
+ .nav-dropdown:not(.is-open):not(:focus-within) .nav-dropdown-menu{display:none}
+}
+@media(prefers-reduced-motion:reduce){.nav-dropdown-menu,#menu .nav-dropdown-toggle::after{transition:none}}
+
+
+/* Identidade visual Kolela — logótipo transparente com enquadramento consistente */
+.site-header .brand{height:42px;display:flex;align-items:center}
+.site-header .brand img{height:100%;width:auto;max-width:min(190px,34vw);object-fit:contain;object-position:left center}
+.site-header.min .brand{height:36px}
+@media(max-width:760px){.site-header .brand{height:36px}.site-header .brand img{max-width:160px}}
+
+
+/* Alinhamento editorial comum: conteúdo começa no mesmo eixo do navbar */
+:root { --kolela-content-width: var(--container-width); }
+.wrap { width: min(90%, var(--kolela-content-width)); margin-inline: auto; }
+.page-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 590px; padding: 164px 0 92px; background: radial-gradient(ellipse at 82% 22%, rgba(48,190,235,.23), transparent 31%), radial-gradient(ellipse at 8% 92%, rgba(255,158,0,.13), transparent 32%), linear-gradient(125deg,#07155e 0%,#0b287c 54%,#061943 100%); }
+.page-hero::after { content:""; position:absolute; z-index:-1; width:min(46vw,620px); aspect-ratio:1; right:-10%; top:8%; border:1px solid rgba(255,255,255,.10); border-radius:50%; box-shadow:0 0 0 44px rgba(255,255,255,.025),0 0 0 92px rgba(255,255,255,.018); pointer-events:none; }
+.page-hero-grid { width:min(90%,var(--kolela-content-width)); gap:clamp(36px,6vw,88px); grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr); }
+.page-hero-copy { max-width:690px; }
+.page-hero h1 { max-width:14ch; font-size:clamp(2.55rem,5.1vw,4.65rem); line-height:1.02; letter-spacing:-.045em; text-wrap:balance; }
+.page-hero-copy>p:not(.eyebrow) { max-width:54ch; line-height:1.75; }
+.page-hero-panel { min-height:300px; padding:clamp(28px,3.4vw,42px); border-color:rgba(255,255,255,.2); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055)); box-shadow:0 28px 70px rgba(0,0,0,.22); }
+.service-breadcrumb { margin-bottom:26px; }
+.site-header .brand img,.footer-brand .fl img,.fl img { filter:none; }
+.site-header .brand img { content:url('../images/logo-white.png'); }
+.footer-brand .fl img,.fl img { content:url('../images/logo-white.png'); width:auto; height:42px; max-width:190px; object-fit:contain; object-position:left center; }
+@media(max-width:960px){ .page-hero { min-height:auto; padding:142px 0 72px; } .page-hero-grid { grid-template-columns:1fr; gap:34px; } .page-hero-copy { max-width:760px; } .page-hero-panel { min-height:220px; } }
+@media(max-width:640px){ .wrap,.page-hero-grid { width:min(90%,var(--kolela-content-width)); } .page-hero { padding:118px 0 56px; } .page-hero h1 { max-width:16ch; font-size:clamp(2.25rem,10vw,3.25rem); } .page-hero-panel { min-height:0; padding:24px; } .service-breadcrumb { margin-bottom:20px; } .footer-brand .fl img,.fl img { height:36px; } }
+
+/* Correção do logótipo no rodapé: manter apenas a marca branca, sem placa/fundo. */
+.footer-brand .fl,
+footer .fl {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.footer-brand .fl img,
+footer .fl img {
+  display: block;
+  background: transparent !important;
+}
+
+/* Alinhamento global: navbar e conteúdo partilham exatamente o mesmo eixo */
+:root {
+  --kolela-layout-width: 1280px;
+  --kolela-layout-gutter: clamp(18px, 5vw, 72px);
+}
+.site-header .nav-pill,
+.wrap,
+.page-hero-grid {
+  width: min(var(--kolela-layout-width), calc(100% - (var(--kolela-layout-gutter) * 2))) !important;
+  max-width: var(--kolela-layout-width);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* O logótipo começa no mesmo alinhamento do conteúdo das secções. */
+.site-header .nav-pill {
+  padding-left: 0 !important;
+  padding-right: 8px;
+}
+@media (max-width: 640px) {
+  :root { --kolela-layout-gutter: 18px; }
+  .site-header .nav-pill { padding-right: 12px; }
+}

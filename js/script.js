@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var doc = document.documentElement;
   doc.classList.add("js");
 
@@ -58,11 +58,42 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     doc.classList.toggle("menu-open", open);
+    if (!open) {
+      serviceDropdowns.forEach(function (dropdown) {
+        dropdown.classList.remove("is-open");
+        var button = dropdown.querySelector(".nav-dropdown-toggle");
+        if (button) button.setAttribute("aria-expanded", "false");
+      });
+    }
     if (open) {
       var first = nav.querySelector("a");
       if (first && first.focus) first.focus();
     }
   }
+
+  var serviceDropdowns = nav ? nav.querySelectorAll(".nav-dropdown") : [];
+  serviceDropdowns.forEach(function (dropdown) {
+    var button = dropdown.querySelector(".nav-dropdown-toggle");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      var expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      dropdown.classList.toggle("is-open", !expanded);
+    });
+    dropdown.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        dropdown.classList.remove("is-open");
+        button.setAttribute("aria-expanded", "false");
+        button.focus();
+      }
+    });
+    dropdown.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        dropdown.classList.remove("is-open");
+        button.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
@@ -167,6 +198,9 @@
       var data = new FormData(form);
       var nome = String(data.get("nome") || "").trim();
       var servico = String(data.get("servico") || "").trim();
+      var empresa = String(data.get("empresa") || "").trim();
+      var telefone = String(data.get("telefone") || "").trim();
+      var email = String(data.get("email") || "").trim();
       var msg = String(data.get("msg") || "").trim();
       var nomeEl = form.elements.namedItem("nome");
       var msgEl = form.elements.namedItem("msg");
@@ -194,7 +228,11 @@
         return;
       }
       setFieldError(msgEl, false);
-      var text = "Ol├í, sou " + nome + ".\nServi├ºo: " + servico + "\n" + msg;
+      var text = "Olá, sou " + nome + ".";
+      if (empresa) text += "\nEmpresa: " + empresa;
+      if (telefone) text += "\nTelefone / WhatsApp: " + telefone;
+      if (email) text += "\nE-mail: " + email;
+      text += "\nServiço: " + servico + "\nPedido: " + msg;
       var url = "https://wa.me/244957148351?text=" + encodeURIComponent(text);
       if (statusEl) statusEl.textContent = "A abrir o WhatsApp com o seu pedidoÔÇª";
       var w = window.open(url, "_blank", "noopener,noreferrer");
