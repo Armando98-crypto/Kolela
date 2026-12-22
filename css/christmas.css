@@ -1,38 +1,156 @@
-/* Edição especial de Natal Kolela — efeitos leves, discretos e acessíveis */
-:root { --kolela-xmas-red: #d92735; --kolela-xmas-green: #167b52; }
-/* O gorro de Natal já faz parte do logótipo oficial desta edição. */
-.christmas-brand { position: relative; isolation: isolate; }
-.christmas-footer-brand { position: relative; display: inline-block; }
-/* Neve decorativa em pontos pequenos; não bloqueia cliques nem leitura. */
-body::after {
-  content: ""; position: fixed; inset: -100px 0 0; z-index: 20; pointer-events: none;
-  opacity: .48;
-  background-image: radial-gradient(2px 2px at 35px 45px, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 115px 125px, #fff 98%, transparent),
-    radial-gradient(2px 2px at 210px 75px, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 285px 185px, #fff 98%, transparent),
-    radial-gradient(2px 2px at 365px 25px, #fff 98%, transparent);
-  background-size: 420px 230px; animation: kolela-snow-fall 18s linear infinite;
-}
-@keyframes kolela-snow-fall { from { background-position: 0 -230px; } to { background-position: 0 230px; } }
-/* Pequeno detalhe sazonal nos links e botões, sem alterar a identidade da marca. */
-.site-header .nav-pill { border-color: rgba(255,255,255,.22); }
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
-@media (max-width: 600px) {
-  .christmas-brand::after { width: 34px; height: 31px; top: -10px; right: 0; }
+/* Kolela — efeitos de Natal (discretos, profissionais) */
+
+:root {
+  --xmas-gold: #e9c874;
+  --xmas-gold-soft: rgba(233, 200, 116, 0.18);
 }
 
-/* Enquadramento do logótipo sazonal, mantendo a proporção e o fundo transparente. */
-.site-header .brand { width: min(190px, 30vw); height: auto; padding: 4px 7px; border-radius: 10px; background: transparent; }
-.site-header .brand img { display: block; width: 100%; height: auto; max-width: 100%; }
+/* Neve em canvas (gerada por js/christmas.js) */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Saudação festiva integrada no hero */
+.xmas-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  position: relative;
+  color: var(--xmas-gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  border: 1px solid rgba(233, 200, 116, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.xmas-greeting svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  animation: xmas-star 4.5s ease-in-out infinite;
+}
+
+.xmas-greeting span {
+  color: inherit;
+  display: block;
+}
+
+/* Especificidade para vencer estilos de .hero p / .page-hero p */
+.hero .hero-copy p.xmas-greeting,
+.page-hero .page-hero-copy p.xmas-greeting {
+  margin: 0 0 18px;
+  color: var(--xmas-gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+/* Enquadramento específico nas páginas de serviço */
+.page-hero .page-hero-copy p.xmas-greeting {
+  margin-top: 2px;
+  margin-bottom: 20px;
+  align-self: flex-start;
+}
+
+/* Nota discreta no rodapé */
+.xmas-footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--xmas-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.xmas-footer-note svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+@keyframes xmas-star {
+  0%, 100% { opacity: 0.72; transform: rotate(0deg) scale(0.92); }
+  50% { opacity: 1; transform: rotate(90deg) scale(1.08); }
+}
+
+/* Logo: sem fundo azul no navbar */
+.site-header .brand {
+  width: min(190px, 30vw);
+  height: auto;
+  padding: 4px 7px;
+  border-radius: 10px;
+  background: transparent;
+}
+.site-header .brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
 .site-header.min .brand { height: auto; }
-.footer-brand .fl img, footer .fl img {
-  display: block; width: min(190px, 100%); height: auto;
-  max-width: 100%; object-fit: contain; object-position: left center;
+
+.footer-brand .fl img,
+footer .fl img {
+  display: block;
+  width: min(190px, 100%);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
 }
+
 @media (max-width: 760px) {
-  .site-header .brand { width: min(160px, 34vw); height: auto; padding: 4px 6px; }
+  .site-header .brand {
+    width: min(160px, 34vw);
+    height: auto;
+    padding: 4px 6px;
+  }
 }
+
 @media (max-width: 640px) {
-  .footer-brand .fl img, footer .fl img { width: min(170px, 100%); height: auto; }
+  .xmas-greeting {
+    gap: 8px;
+    padding: 9px 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    margin-bottom: 16px;
+  }
+  .hero .hero-copy p.xmas-greeting,
+  .page-hero .page-hero-copy p.xmas-greeting {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    margin-bottom: 16px;
+  }
+  .page-hero .page-hero-copy p.xmas-greeting {
+    margin-bottom: 18px;
+  }
+  .xmas-snow { opacity: 0.6; }
+  .footer-brand .fl img,
+  footer .fl img { width: min(170px, 100%); height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  .xmas-greeting svg { animation: none !important; }
 }
